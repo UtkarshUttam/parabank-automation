@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    testng.xml
+    ============================================================================
+    Root TestNG suite definition. This is the file Maven Surefire is pointed
+    at (see pom.xml's <suiteXmlFiles>), and it's also what you right-click ->
+    "Run" directly from IntelliJ/Eclipse.
+
+    verbose="1" gives minimal TestNG console chatter (0 = silent, 10 = very
+    noisy) — kept low since Log4j2 + Cucumber's own "pretty" plugin already
+    produce readable console output; we don't need TestNG's internal logging
+    competing with it.
+    ============================================================================
+-->
+<suite name="ParaBank Automation Suite" verbose="1" parallel="false">
+
+    <test name="ParaBank Cucumber Tests">
+        <classes>
+            <class name="com.parabank.runners.TestRunner"/>
+        </classes>
+    </test>
+
+</suite>

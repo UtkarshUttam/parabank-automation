@@ -1,0 +1,25 @@
+# Maven build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+
+# Generated test artifacts (regenerated on every run — don't version control these)
+screenshots/*.png
+logs/*.log
+logs/*.log.gz
+reports/*.html
+reports/*.json
+
+# But keep the directories themselves tracked in Git
+!screenshots/.gitkeep
+!logs/.gitkeep
+!reports/.gitkeep
