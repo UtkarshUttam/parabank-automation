@@ -105,6 +105,19 @@ After a run completes:
   on ParaBank's demo site (register once via the site's "Register" page, or point this at any
   existing demo account) — ParaBank resets its database periodically.
 
+## Test Cases
+
+| # | Feature | Scenario | Tags | Description |
+|---|---------|----------|------|-------------|
+| 1 | Login | Successful login with valid credentials | @smoke, @login | Verifies that a user can successfully log into ParaBank with valid username and password, and is redirected to the Accounts Overview page |
+| 2 | Login | Login fails with invalid credentials | @login, @negative | Verifies that the login fails gracefully when invalid credentials are provided, and displays an appropriate error message |
+| 3 | Transfer Funds | Transfer funds successfully between own accounts | @smoke, @transfer | Verifies that a logged-in user can successfully transfer funds between their own accounts and receives a confirmation message |
+
+**Note**: Use the `@smoke` tag to run a fast subset of critical scenarios:
+```bash
+mvn clean test -Dcucumber.filter.tags="@smoke"
+```
+
 ## Scaling This Framework
 
 This project is deliberately kept small, but every seam needed to grow it is already in place:
