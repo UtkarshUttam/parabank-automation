@@ -58,9 +58,34 @@ public class TransferFundsSteps {
         transferFundsPage.clickTransfer();
     }
 
+    @And("I transfer {string} between my accounts")
+    public void i_transfer_between_my_accounts(String amount) {
+        // Reuse the same transfer flow but with an explicit amount passed from the feature
+        if (transferFundsPage == null) {
+            transferFundsPage = new TransferFundsPage(DriverManager.getDriver());
+        }
+
+        transferFundsPage.enterAmount(amount);
+        transferFundsPage.selectFromAccountByIndex(0);
+
+        int accountCount = transferFundsPage.getAvailableAccountCount();
+        int toIndex = accountCount > 1 ? 1 : 0;
+        transferFundsPage.selectToAccountByIndex(toIndex);
+
+        transferFundsPage.clickTransfer();
+    }
+
     @Then("I should see a transfer success confirmation")
     public void i_should_see_a_transfer_success_confirmation() {
         Assert.assertTrue(transferFundsPage.isTransferSuccessful(),
                 "Expected 'Transfer Complete!' confirmation to be displayed, but it was not.");
+    }
+
+    @Then("I should see a transfer failure message")
+    public void i_should_see_a_transfer_failure_message() {
+        // For negative tests, ensure the success confirmation is NOT shown.
+        // A more specific error check can be added if the app displays a distinct error element.
+        Assert.assertFalse(transferFundsPage.isTransferSuccessful(),
+                "Expected transfer to fail, but a success confirmation was displayed.");
     }
 }

@@ -127,3 +127,15 @@ This project is deliberately kept small, but every seam needed to grow it is alr
   `ThreadLocal` design already supports it with zero other code changes.
 - Add environments (QA/staging/prod) → introduce `config-qa.properties`, `config-prod.properties`
   and parameterize `ConfigReader`'s file path via a `-Denv=` system property.
+
+## Latest Run Screenshots
+
+Here are screenshots from the most recent test run (stored in the `screenshots/` folder):
+
+| Scenario | Screenshot |
+|----------|------------|
+| Successful login | ![Successful login](screenshots/Successful_login_with_valid_credentials_20260624_080814.png) |
+| Login failed (invalid credentials) | ![Login failed](screenshots/Login_fails_with_invalid_credentials_20260624_080839.png) |
+| Transfer funds success | ![Transfer success](screenshots/Transfer_funds_successfully_between_own_accounts_20260624_080905.png) |
+
+Open the `screenshots/` folder to view full-size images.
